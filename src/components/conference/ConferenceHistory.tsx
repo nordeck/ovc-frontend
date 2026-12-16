@@ -29,6 +29,7 @@ import DeleteIcon from "@mui/icons-material/Delete";
 import ContentCopyIcon from '@mui/icons-material/ContentCopy';
 import {ConferenceAppProps, ConferenceContext} from "@/contexts/Conference/ConferenceAppContext";
 import {copyConferenceInfo} from "@/lib/copyConferenceInfo";
+import {makeMeetingText} from "@/lib/makeMeetingText";
 import {openJitsiConference} from "@/lib/openJitsiConference";
 import Tooltip from '@mui/material/Tooltip/Tooltip';
 import {useAuth} from "@/contexts/Auth/AuthProvider";
@@ -130,6 +131,20 @@ const ConferenceHistory = () => {
             flex: 1,
             editable: false,
             cellClassName: 'default-grid-cell',
+            renderCell: ({ row, value }) => (
+                <Tooltip
+                    title={
+                        <Box component="span" sx={{ whiteSpace: 'pre-line' }}>
+                            {makeMeetingText(t, row as Meeting, jitsiLink).plain}
+                        </Box>
+                    }
+                    placement="bottom-start"
+                    enterDelay={500}
+                    slotProps={{ tooltip: { sx: { maxWidth: 500 } } }}
+                >
+                    <span>{value}</span>
+                </Tooltip>
+            ),
         },
         {
             field: 'actions',
